@@ -1,7 +1,7 @@
-package DTO;
+package br.com.alura.screen_sound_musicas.DTO;
 
-import Model.Artista;
-import Model.TipoArtista;
+import br.com.alura.screen_sound_musicas.Model.Artista;
+import br.com.alura.screen_sound_musicas.Model.TipoArtista;
 
 public record ArtistaResponseDTO(
      Long id,

@@ -1,9 +1,9 @@
-package Service;
+package br.com.alura.screen_sound_musicas.Service;
 
-import DTO.ArtistaRequestDTO;
-import DTO.ArtistaResponseDTO;
-import Model.Artista;
-import Repository.ArtistaRepository;
+import br.com.alura.screen_sound_musicas.DTO.ArtistaRequestDTO;
+import br.com.alura.screen_sound_musicas.DTO.ArtistaResponseDTO;
+import br.com.alura.screen_sound_musicas.Model.Artista;
+import br.com.alura.screen_sound_musicas.Repository.ArtistaRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,7 +17,7 @@ public class ArtistaService {
 
     private final ArtistaRepository artistaRepository;
 
-
+    @Transactional
     public ArtistaResponseDTO criarArtista(ArtistaRequestDTO dto) {
         if (artistaRepository.existsByNomeIgnoreCase(dto.nome())) {
             throw new IllegalArgumentException(
@@ -34,8 +34,9 @@ public class ArtistaService {
         return new ArtistaResponseDTO(artista.getId(),artista.getNome(), artista.getTipo(), artista.getMusicas().size());
     }
 
+    @Transactional
     public List<ArtistaResponseDTO> buscarPorNome (String nome){
-    return artistaRepository.findAllByNameIgnoreCase(nome)
+    return artistaRepository.findByNomeContainingIgnoreCase(nome)
             .stream()
             .map(ArtistaResponseDTO::artistaFromEntity)
             .collect(Collectors.toList());
@@ -49,15 +50,11 @@ public class ArtistaService {
     }
 
 
-
-
     @Transactional
     public void deletarArtista(Long id) {
 
         if (!artistaRepository.existsById(id)) {
-            throw new ResourceNotFoundException(
-                    "Artista não encontrado com o ID: " + id
-            );
+            throw new ResourceNotFoundException("Artista não encontrado com o ID: " + id);
         }
 
 

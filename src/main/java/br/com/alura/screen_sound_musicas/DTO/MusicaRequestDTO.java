@@ -1,4 +1,4 @@
-package DTO;
+package br.com.alura.screen_sound_musicas.DTO;
 
 public record MusicaRequestDTO(
         String titulo,

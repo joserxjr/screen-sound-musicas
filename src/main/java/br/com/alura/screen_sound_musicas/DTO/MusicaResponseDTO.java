@@ -1,6 +1,6 @@
-package DTO;
+package br.com.alura.screen_sound_musicas.DTO;
 
-import Model.Musica;
+import br.com.alura.screen_sound_musicas.Model.Musica;
 
 public record MusicaResponseDTO(
         Long id,

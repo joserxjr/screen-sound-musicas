@@ -1,7 +1,7 @@
-package Repository;
+package br.com.alura.screen_sound_musicas.Repository;
 
 
-import Model.Artista;
+import br.com.alura.screen_sound_musicas.Model.Artista;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -12,7 +12,7 @@ import java.util.Optional;
 public interface ArtistaRepository extends JpaRepository<Artista, Long> {
 
 
-    Optional<Artista> findAllByNameIgnoreCase(String nome);
+    Optional<Artista> findByNomeIgnoreCase(String nome);
 
     List<Artista> findByNomeContainingIgnoreCase(String nome);
 

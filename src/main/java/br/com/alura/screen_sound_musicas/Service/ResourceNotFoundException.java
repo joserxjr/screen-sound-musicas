@@ -1,4 +1,4 @@
-package Service;
+package br.com.alura.screen_sound_musicas.Service;
 
 public class ResourceNotFoundException extends RuntimeException {
 

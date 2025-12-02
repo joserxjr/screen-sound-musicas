@@ -1,4 +1,4 @@
-package Model;
+package br.com.alura.screen_sound_musicas.Model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

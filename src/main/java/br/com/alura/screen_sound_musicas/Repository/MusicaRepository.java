@@ -1,8 +1,8 @@
-package Repository;
+package br.com.alura.screen_sound_musicas.Repository;
 
 
-import Model.Artista;
-import Model.Musica;
+import br.com.alura.screen_sound_musicas.Model.Artista;
+import br.com.alura.screen_sound_musicas.Model.Musica;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
