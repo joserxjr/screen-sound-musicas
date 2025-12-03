@@ -35,7 +35,7 @@ public class MusicaService {
             );
         }
 
-        Musica musica = new Musica(null, dto.album(), dto.ano(), artista);
+        Musica musica = new Musica(dto.titulo(), dto.album(), dto.ano(), artista);
 
         musicaRepository.save(musica);
 

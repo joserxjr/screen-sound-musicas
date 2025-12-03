@@ -9,16 +9,8 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication
-@ComponentScan(basePackages = {
-        "br.com.alura.screen_sound_musicas",
-        "Controller",
-        "Service",
-        "Repository",
-        "Model",
-        "DTO"
-})
+
 @EntityScan(basePackages = "br/com/alura/screen_sound_musicas/Model")
-@EnableJpaRepositories(basePackages = "Repository")
 public class Application implements CommandLineRunner {
 
 
